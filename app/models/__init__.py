@@ -15,3 +15,4 @@ __all__ = [
     "TrustedContact",
     "User",
 ]
+from app.models.official_stat import OfficialStatistic  # noqa: E402,F401

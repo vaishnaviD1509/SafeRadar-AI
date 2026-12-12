@@ -1,0 +1,8 @@
+{% set cases = official_statistics()|selectattr("metric", "equalto", "cases")|selectattr("year", "equalto", 2025)|list %}
+{% if cases %}
+<div class="alert alert-secondary mt-3">
+  <strong>Official figures, 2025 (crimes against women):</strong>
+  {% for row in cases %}Kalaburagi {{ row.unit }}: {{ row.value|int }} cases{{ "; " if not loop.last }}{% endfor %}.
+  <div class="small">Source: Crime in Karnataka 2025. These are yearly totals. They do not show which street or time is risky and do not affect the scores on this page.</div>
+</div>
+{% endif %}

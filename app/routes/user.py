@@ -4,6 +4,7 @@ from flask_login import current_user, login_required
 from app.extensions import db
 from app.forms.user import ContactForm, ProfileForm
 from app.models import TrustedContact
+from app.services.official_stats import get_statistics
 from app.services.stats import (
     get_current_risk, get_dashboard_stats, get_map_markers, get_recent_incidents,
 )
@@ -16,6 +17,7 @@ user_bp = Blueprint("user", __name__)
 def dashboard():
     return render_template(
         "user/dashboard.html",
+        official=get_statistics(),
         stats=get_dashboard_stats(current_user),
         recent=get_recent_incidents(),
         markers=get_map_markers(),

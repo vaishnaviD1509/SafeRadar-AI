@@ -9,6 +9,7 @@ from flask_login import current_user
 from app.extensions import db
 from app.forms.admin import ReviewForm
 from app.models import IncidentReport, User
+from app.services.official_stats import get_statistics
 from app.services.admin import (
     ReviewError, get_admin_stats, list_reports, list_users, normalise_filters, report_view,
     review_report, set_user_active,
@@ -25,7 +26,7 @@ DECISION_WORDS = {"approved": "approved", "rejected": "rejected", "pending": "re
 @admin_bp.route("/")
 @admin_required
 def dashboard():
-    return render_template("admin/dashboard.html", stats=get_admin_stats())
+    return render_template("admin/dashboard.html", official=get_statistics(), stats=get_admin_stats())
 
 
 @admin_bp.route("/reports")

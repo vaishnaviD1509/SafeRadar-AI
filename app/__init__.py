@@ -29,6 +29,8 @@ def create_app(config_name=None):
     from app.routes import register_blueprints
 
     register_blueprints(app)
+    from app.services.official_stats import get_statistics
+    app.jinja_env.globals["official_statistics"] = get_statistics
     register_error_handlers(app)
     register_commands(app)
 

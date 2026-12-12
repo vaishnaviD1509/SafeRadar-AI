@@ -12,6 +12,7 @@ from app.models import Admin, IncidentReport, User
 from app.models.base import utcnow
 from app.services.classifier import load_model
 from app.services.reports import apply_category
+from app.services.official_stats import import_statistics
 from app.services.sos import purge_old_alerts
 
 
@@ -82,6 +83,12 @@ def register_commands(app):
         db.session.commit()
         click.echo(f"Checked {len(reports)} reports without a category: "
                    f"{suggested} got a suggestion, {uncertain} left for an administrator.")
+
+    @app.cli.command("import-official-stats")
+    def import_official():
+        """Load the official Kalaburagi statistics (safe to run again)."""
+        added, updated = import_statistics()
+        click.echo(f"Official statistics: {added} added, {updated} updated.")
 
     @app.cli.command("purge-sos")
     @click.option("--keep-days", default=30, show_default=True, type=int,

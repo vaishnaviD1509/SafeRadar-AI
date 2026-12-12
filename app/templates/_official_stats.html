@@ -1,0 +1,21 @@
+<section class="card sr-card mt-4"><div class="card-body p-4" id="official" data-rows='{{ official|tojson }}'>
+  <h2 class="h5 fw-bold">Official statistics: Kalaburagi</h2>
+  <p class="small text-muted">Separate from app reports and synthetic demo data.</p>
+  {% if official %}
+  <div class="d-flex gap-2 mb-3">
+    <select id="of-year" class="form-select w-auto" aria-label="Year"><option>2025</option><option>2024</option><option>2023</option></select>
+    <select id="of-unit" class="form-select w-auto" aria-label="Reporting unit"><option value="">District and City</option><option>District</option><option>City</option></select>
+  </div>
+  <div id="of-cards" class="row g-3 mb-3"></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><canvas id="of-trend"></canvas></div>
+    <div class="col-lg-4"><canvas id="of-compare"></canvas></div>
+    <div class="col-lg-4"><canvas id="of-rape"></canvas></div>
+  </div>
+  <p class="small mt-3 mb-1">District and City are separate police units and are never added together. Rape figures are victim counts, not cases; the 2023 report uses a different (IPC) table. Population bases change between years, so compare rates across years with care.</p>
+  <p class="small text-muted mb-1">Historical registered crime statistics for Kalaburagi extracted from Crime in Karnataka reports. These figures represent reported/registered statistics and do not indicate the complete prevalence of violence or street-level safety.</p>
+  <details class="small"><summary>Sources</summary>{% for s in official|map(attribute="source")|unique %}<div>{{ s }}</div>{% endfor %}</details>
+  {% else %}<p class="mb-0">Not imported yet. Run <code>flask --app run import-official-stats</code>.</p>{% endif %}
+</div></section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/official_stats.js') }}"></script>
